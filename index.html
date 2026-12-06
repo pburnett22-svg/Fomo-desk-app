@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Desk">
+<meta name="application-name" content="Desk">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+<title>Desk</title>
+</head>
+<body>
+<div id="err" class="err hidden"></div>
+
+<section id="home" class="tab active">
+  <nav class="navbar">
+    <button class="avatar" data-go="account" aria-label="Account">P</button>
+    <button class="who" data-go="bots">Grok Bot ›</button>
+    <input id="search" class="search" type="search" placeholder="Name, symbol or mint" autocomplete="off">
+    <button class="bell" aria-label="Alerts" data-go="activity"><span class="bell-ic">🔔</span><span id="belldot" class="dot hidden"></span></button>
+  </nav>
+  <div class="balance-row">
+    <div id="balance" class="balance skel">$0.00</div>
+    <span id="paper" class="pill orange hidden">PAPER</span>
+  </div>
+  <div class="sub-row"><span id="today" class="num secondary">+0.00%</span><span id="mult" class="pill green num">1.00×</span></div>
+  <div class="chart-wrap"><canvas id="chart"></canvas></div>
+  <div class="ranges" id="ranges">
+    <button class="on">LIVE</button><button>1H</button><button>4H</button><button>1D</button><button>1W</button><button>ALL</button>
+  </div>
+  <div class="screen-card" id="screencard">
+    <div class="frame"><img id="shotA" alt=""><img id="shotB" alt="" class="hidden"><div id="noframe" class="noframe">Last frame —</div></div>
+    <div class="frame-tl"><span id="livedot" class="ldot grey"></span><span id="livelabel">Last frame —</span></div>
+    <div class="frame-tr" id="lane">Idle</div>
+  </div>
+  <div class="last-order" id="lastorder">No orders yet</div>
+  <h2 class="h">Bots · <span id="running">5 running</span></h2>
+  <div class="carousel" id="carousel"></div>
+  <h2 class="h row-between">Activity <button class="link" data-go="activity">See all</button></h2>
+  <div id="act5" class="list"></div>
+</section>
+
+<section id="bots" class="tab"><header class="title">Bots</header><div id="botlist" class="list"></div></section>
+
+<section id="activity" class="tab"><header class="title">Activity</header><div id="actlist" class="list"></div>
+  <button id="more" class="btn ghost hidden">Load more</button></section>
+
+<section id="account" class="tab">
+  <header class="title">Account</header>
+  <div class="card">
+    <div class="row-between"><span>Mode</span><span class="seg"><button id="m-paper" class="on">PAPER</button><button id="m-live">LIVE</button></span></div>
+    <div id="livebox" class="hidden"><input id="livein" placeholder="Type LIVE" autocomplete="off"><button id="livego" class="btn">Switch</button><div id="livemsg" class="secondary small"></div></div>
+    <div class="row-between"><span>Paper cash</span><span class="num" id="cash">—</span></div>
+  </div>
+  <div class="card">
+    <a id="profile" class="rowlink" target="_blank" rel="noopener">Your FOMO profile ›</a>
+    <button id="invite" class="rowlink">Invite a friend ›</button>
+    <div id="copied" class="secondary small hidden">Link copied</div>
+  </div>
+  <div class="card">
+    <div class="row-between"><span>Pushes</span><span id="pushstate" class="secondary">—</span></div>
+    <div class="secondary small">Plan B: Telegram only</div>
+    <button id="testpush" class="btn ghost">Send test push</button>
+    <div class="secondary small">Watch in Grok Bot: open the Grok Bot app and look at your bot's computer.</div>
+  </div>
+  <div class="card"><div class="row-between"><span>Copy picks</span><span class="secondary">Off · coming later</span></div></div>
+  <div id="settings"></div>
+</section>
+
+<div id="sheet" class="sheet hidden"></div>
+
+<nav class="tabbar">
+  <button data-tab="home" class="on">Home</button><button data-tab="bots">Bots</button>
+  <button data-tab="activity">Activity</button><button data-tab="account">Account</button>
+</nav>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
